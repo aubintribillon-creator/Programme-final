@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Programme" />
+  <title>Programme Musculation</title>
+  <style>
+
+```
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+/* VARIABLES */
+:root {
+  --bg:       #0a0a0a;
+  --surface:  #141414;
+  --surface2: #1e1e1e;
+  --border:   #2a2a2a;
+  --accent:   #c8f135;
+  --accent2:  #f1c835;
+  --text:     #f0f0f0;
+  --muted:    #777777;
+}
+
+html, body {
+  background-color: #0a0a0a;
+  color: #f0f0f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ---- HEADER ---- */
+#app-header {
+  background-color: #141414;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 16px 20px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+#app-header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #c8f135;
+  text-transform: uppercase;
+}
+
+.header-badge {
+  font-size: 11px;
+  color: #777;
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.header-badge strong {
+  color: #c8f135;
+}
+
+/* ---- WEEK NAV ---- */
+#week-nav {
+  background-color: #141414;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 12px 20px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 16px;
+}
+
+#week-nav button {
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  color: #f0f0f0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#week-label {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #777;
+  text-transform: uppercase;
+  -webkit-flex: 1;
+  flex: 1;
+  text-align: center;
+}
+
+/* ---- DAY TABS ---- */
+#day-tabs {
+  display: -webkit-flex;
+  display: flex;
+  overflow-x: auto;
+  background-color: #141414;
+  border-bottom: 2px solid #2a2a2a;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+#day-tabs::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  font-size: 12px;
+  color: #777;
+  font-weight: 600;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-appearance: none;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.tab-btn.active {
+  color: #c8f135;
+  border-bottom-color: #c8f135;
+}
+
+.tab-day {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tab-short {
+  display: block;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+/* ---- MAIN ---- */
+#main-content {
+  padding: 20px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ---- SESSION HEADER ---- */
+.session-top {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.session-title {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.session-muscles {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.badge-echec {
+  background-color: #c8f135;
+  color: #000;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* ---- EXERCISE CARD ---- */
+.ex-card {
+  background-color: #141414;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.ex-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 15px 16px;
+  cursor: pointer;
+  gap: 12px;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: #f0f0f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-appearance: none;
+}
+
+.ex-num {
+  font-size: 20px;
+  font-weight: 900;
+  color: #c8f135;
+  min-width: 30px;
+}
+
+.ex-name {
+  font-weight: 600;
+  font-size: 14px;
+  -webkit-flex: 1;
+  flex: 1;
+  text-align: left;
+}
+
+.ex-arrow {
+  color: #777;
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.ex-card.open .ex-arrow {
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+.ex-body {
+  display: none;
+  padding: 14px 16px 16px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.ex-card.open .ex-body {
+  display: block;
+}
+
+/* ---- SERIES ---- */
+.series-label {
+  font-size: 11px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.serie-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.serie-num {
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  width: 44px;
+  height: 40px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #c8f135;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.serie-row input {
+  -webkit-flex: 1;
+  flex: 1;
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #f0f0f0;
+  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+
+.serie-row input:focus {
+  border-color: #c8f135;
+}
+
+.serie-row input::-webkit-input-placeholder { color: #555; }
+.serie-row input::placeholder { color: #555; }
+
+.check-btn {
+  width: 44px;
+  height: 40px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  background-color: #1e1e1e;
+  border: 2px solid #2a2a2a;
+  border-radius: 8px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s, border-color 0.15s;
+  color: #555;
+}
+
+.check-btn.done {
+  background-color: #c8f135;
+  border-color: #c8f135;
+  color: #000;
+}
+
+/* ---- NOTES ---- */
+.notes-wrap {
+  margin-top: 12px;
+}
+
+.notes-wrap label {
+  font-size: 11px;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.notes-wrap textarea {
+  width: 100%;
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 10px;
+  color: #f0f0f0;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  resize: none;
+  height: 64px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.notes-wrap textarea:focus {
+  border-color: #c8f135;
+}
+
+/* ---- HISTORIQUE ---- */
+.hist-btn {
+  background: none;
+  border: 1px solid #2a2a2a;
+  color: #777;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  margin-top: 10px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  width: 100%;
+  text-align: left;
+}
+
+.hist-panel {
+  display: none;
+  margin-top: 10px;
+  background-color: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.hist-panel.open { display: block; }
+
+.hist-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 12px;
+}
+
+.hist-row:last-child { border-bottom: none; }
+.hist-week { color: #777; }
+.hist-data { color: #f0f0f0; }
+.hist-empty { color: #777; font-size: 12px; font-style: italic; }
+
+/* ---- SAVE BTN ---- */
+.save-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #c8f135;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-appearance: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.save-btn:active { opacity: 0.85; }
+
+/* ---- OVERVIEW TABLE ---- */
+.overview-wrap {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.overview-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #777;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.overview-table th {
+  color: #777;
+  text-align: left;
+  padding: 6px 0;
+  border-bottom: 1px solid #2a2a2a;
+  font-weight: 600;
+}
+
+.overview-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid #1e1e1e;
+  vertical-align: middle;
+}
+
+.td-name { color: #f0f0f0; padding-right: 8px; }
+.td-serie { color: #c8f135; padding-left: 8px; white-space: nowrap; }
+
+/* ---- REST DAY ---- */
+.rest-screen {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.rest-screen .rest-icon { font-size: 56px; margin-bottom: 16px; }
+.rest-screen h2 {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.rest-screen p { color: #777; font-size: 14px; }
+
+/* ---- TOAST ---- */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  -webkit-transform: translateX(-50%) translateY(100px);
+  transform: translateX(-50%) translateY(100px);
+  background-color: #c8f135;
+  color: #000;
+  font-weight: 800;
+  padding: 13px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  z-index: 999;
+  pointer-events: none;
+  white-space: nowrap;
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+}
+
+#toast.show {
+  -webkit-transform: translateX(-50%) translateY(0);
+  transform: translateX(-50%) translateY(0);
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <div id="app-header">
+    <h1>💪 Programme</h1>
+    <div class="header-badge"><strong>2 séries</strong> par exercice<br>Proche ou à l'échec</div>
+  </div>
+
+  <!-- SEMAINES -->
+
+  <div id="week-nav">
+    <button id="btn-prev">◀ Préc.</button>
+    <div id="week-label">SEMAINE 1</div>
+    <button id="btn-next">Suiv. ▶</button>
+  </div>
+
+  <!-- ONGLETS JOURS -->
+
+  <div id="day-tabs"></div>
+
+  <!-- CONTENU -->
+
+  <div id="main-content"></div>
+
+  <!-- TOAST -->
+
+  <div id="toast">✓ Session sauvegardée !</div>
+
+<script>
+
+  /* ============================================
+     DONNÉES PROGRAMME
+  ============================================ */
+  var SESSIONS = [
+    {
+      day: "Lundi", short: "Épaules/Dos", color: "#c8f135",
+      name: "ÉPAULES · DOS · TRICEPS",
+      muscles: "Épaules, Dos, Triceps",
+      exercises: [
+        "Développé militaire",
+        "Élévation latérale",
+        "Tirage horizontal debout",
+        "Tirage vertical unilatéral (poulie – plan sagittal)",
+        "Tirage vertical prise large",
+        "Extension poulie haute unilatérale",
+        "GM Press",
+        "Extension lombaire"
+      ]
+    },
+    {
+      day: "Mardi", short: "Lower", color: "#f1c835",
+      name: "LOWER",
+      muscles: "Quadriceps, Ischio-jambiers, Fessiers, Mollets, Adducteurs, Abducteurs",
+      exercises: [
+        "Squat machine",
+        "RDL (Romanian Deadlift)",
+        "Leg extension",
+        "Adducteurs machine",
+        "Abducteurs machine",
+        "Leg curl",
+        "Machine à mollets",
+        "Abdominaux"
+      ]
+    },
+    {
+      day: "Mercredi", short: "Push", color: "#35c8f1",
+      name: "PUSH",
+      muscles: "Pectoraux, Biceps",
+      exercises: [
+        "Pec Fly",
+        "Chest Press",
+        "Poulie basse – Pec",
+        "Preacher Curl",
+        "Curl poulie"
+      ]
+    },
+    {
+      day: "Jeudi", short: "Leg", color: "#f135c8",
+      name: "LEG",
+      muscles: "Quadriceps, Ischio-jambiers, Fessiers, Adducteurs, Abducteurs, Mollets",
+      exercises: [
+        "Leg extension",
+        "Leg curl",
+        "Hip thrust",
+        "Adducteurs machine",
+        "Abducteurs machine",
+        "Mollets",
+        "Abdominaux"
+      ]
+    },
+    {
+      day: "Vendredi", short: "Upper", color: "#f18335",
+      name: "UPPER",
+      muscles: "Dos, Pectoraux, Épaules, Trapèzes",
+      exercises: [
+        "Trapèze banc incliné",
+        "Lat Pull Down",
+        "Tirage vertical unilatéral (plan sagittal)",
+        "Pec Fly",
+        "Chest Press incliné",
+        "Élévation latérale"
+      ]
+    },
+    {
+      day: "Samedi", short: "Bras", color: "#c835f1",
+      name: "BRAS",
+      muscles: "Triceps, Biceps",
+      exercises: [
+        "Dips",
+        "Extension poulie haute unilatérale",
+        "GM Press",
+        "Preacher Curl",
+        "Curl poulie",
+        "Curl marteau poulie",
+        "Extension lombaire",
+        "Abdominaux"
+      ]
+    },
+    {
+      day: "Dimanche", short: "Repos", color: "#555",
+      name: "REPOS",
+      muscles: "",
+      exercises: []
+    }
+  ];
+
+  /* ============================================
+     ÉTAT
+  ============================================ */
+  // JS getDay() : 0=Dim,1=Lun,2=Mar,3=Mer,4=Jeu,5=Ven,6=Sam
+  // Notre tableau : 0=Lun,1=Mar,2=Mer,3=Jeu,4=Ven,5=Sam,6=Dim
+  var dayMap = [6, 0, 1, 2, 3, 4, 5];
+  var activeTab   = dayMap[new Date().getDay()];
+  var currentWeek = 1;
+
+  /* ============================================
+     LOCALSTORAGE
+  ============================================ */
+  function kW(w, d, e, s)  { return "m_w"+w+"_d"+d+"_e"+e+"_s"+s; }
+  function kR(w, d, e, s)  { return "m_w"+w+"_d"+d+"_e"+e+"_r"+s; }
+  function kN(w, d, e)     { return "m_w"+w+"_d"+d+"_e"+e+"_n"; }
+  function kD(w, d, e, s)  { return "m_w"+w+"_d"+d+"_e"+e+"_done"+s; }
+
+  function lget(key)        { try { return localStorage.getItem(key) || ""; } catch(e) { return ""; } }
+  function lset(key, val)   { try { localStorage.setItem(key, val); } catch(e) {} }
+
+  function getHistory(d, e) {
+    var out = [];
+    for (var w = 1; w <= 52; w++) {
+      var w1 = lget(kW(w,d,e,1)), r1 = lget(kR(w,d,e,1));
+      var w2 = lget(kW(w,d,e,2)), r2 = lget(kR(w,d,e,2));
+      if (w1 || w2) out.push({ week:w, w1:w1, r1:r1, w2:w2, r2:r2 });
+    }
+    return out.reverse();
+  }
+
+  /* ============================================
+     RENDU ONGLETS
+  ============================================ */
+  function renderTabs() {
+    var el = document.getElementById("day-tabs");
+    el.innerHTML = "";
+    for (var i = 0; i < SESSIONS.length; i++) {
+      var s = SESSIONS[i];
+      var btn = document.createElement("button");
+      btn.className = "tab-btn" + (i === activeTab ? " active" : "");
+      btn.innerHTML = '<span class="tab-day">' + s.day + '</span><span class="tab-short">' + s.short + '</span>';
+      (function(idx) {
+        btn.onclick = function() { activeTab = idx; render(); };
+      })(i);
+      el.appendChild(btn);
+    }
+  }
+
+  /* ============================================
+     RENDU CONTENU
+  ============================================ */
+  function renderMain() {
+    var s  = SESSIONS[activeTab];
+    var el = document.getElementById("main-content");
+
+    if (activeTab === 6) {
+      el.innerHTML =
+        '<div class="rest-screen">' +
+          '<div class="rest-icon">😴</div>' +
+          '<h2>Jour de repos</h2>' +
+          '<p>Récupération active.<br>Hydratation, sommeil, nutrition.</p>' +
+        '</div>';
+      return;
+    }
+
+    var h = "";
+
+    // En-tête séance
+    h += '<div class="session-top">';
+    h +=   '<div>';
+    h +=     '<div class="session-title" style="color:' + s.color + '">' + s.name + '</div>';
+    h +=     '<div class="session-muscles">' + s.muscles + '</div>';
+    h +=   '</div>';
+    h +=   '<div class="badge-echec">2 SÉRIES · ÉCHEC</div>';
+    h += '</div>';
+
+    // Exercices
+    for (var ei = 0; ei < s.exercises.length; ei++) {
+      var num = (ei + 1 < 10) ? "0" + (ei + 1) : "" + (ei + 1);
+      h += '<div class="ex-card" id="ec' + ei + '">';
+
+      // En-tête exercice (bouton)
+      h += '<button class="ex-head" onclick="toggleEx(' + ei + ')">';
+      h +=   '<span class="ex-num">' + num + '</span>';
+      h +=   '<span class="ex-name">' + s.exercises[ei] + '</span>';
+      h +=   '<span class="ex-arrow">▾</span>';
+      h += '</button>';
+
+      // Corps
+      h += '<div class="ex-body">';
+      h +=   '<div class="series-label">Poids (kg) &nbsp;·&nbsp; Répétitions &nbsp;·&nbsp; Validé</div>';
+
+      for (var sr = 1; sr <= 2; sr++) {
+        var savedW = lget(kW(currentWeek, activeTab, ei, sr));
+        var savedR = lget(kR(currentWeek, activeTab, ei, sr));
+        var isDone = lget(kD(currentWeek, activeTab, ei, sr)) === "1";
+
+        h += '<div class="serie-row">';
+        h +=   '<div class="serie-num">S' + sr + '</div>';
+        h +=   '<input type="number" inputmode="decimal" placeholder="kg" step="0.5" min="0"' +
+                ' id="iw' + ei + '_' + sr + '" value="' + savedW + '"' +
+                ' onchange="saveW(' + ei + ',' + sr + ',this.value)">';
+        h +=   '<input type="number" inputmode="numeric" placeholder="reps" min="0"' +
+                ' id="ir' + ei + '_' + sr + '" value="' + savedR + '"' +
+                ' onchange="saveR(' + ei + ',' + sr + ',this.value)">';
+        h +=   '<button class="check-btn' + (isDone ? ' done' : '') + '"' +
+                ' id="ck' + ei + '_' + sr + '"' +
+                ' onclick="toggleDone(' + ei + ',' + sr + ')">' +
+                (isDone ? '✓' : '○') + '</button>';
+        h += '</div>';
+      }
+
+      // Notes
+      var savedNote = lget(kN(currentWeek, activeTab, ei)).replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      h += '<div class="notes-wrap">';
+      h +=   '<label>Notes / Ressenti</label>';
+      h +=   '<textarea id="nt' + ei + '" onchange="saveNote(' + ei + ',this.value)"' +
+              ' placeholder="Sensations, douleurs, objectif prochain...">' + savedNote + '</textarea>';
+
+```
+  h += '</div>';
+
+  // Historique
+  var hist = getHistory(activeTab, ei);
+  h += '<button class="hist-btn" onclick="toggleHist(' + ei + ')">📊 Historique — ' + hist.length + ' sem. enregistrées</button>';
+  h += '<div class="hist-panel" id="hp' + ei + '">';
+  if (hist.length === 0) {
+    h += '<div class="hist-empty">Aucun historique pour cet exercice.</div>';
+  } else {
+    for (var hi = 0; hi < hist.length; hi++) {
+      var e = hist[hi];
+      h += '<div class="hist-row">';
+      h +=   '<span class="hist-week">Sem. ' + e.week + '</span>';
+      h +=   '<span class="hist-data">' +
+              'S1: ' + (e.w1||'—') + 'kg×' + (e.r1||'—') +
+              ' &nbsp; S2: ' + (e.w2||'—') + 'kg×' + (e.r2||'—') +
+             '</span>';
+      h += '</div>';
+    }
+  }
+  h += '</div>'; // hist-panel
+
+  h += '</div>'; // ex-body
+  h += '</div>'; // ex-card
+}
+
+// Bouton save
+h += '<button class="save-btn" onclick="saveSession()">✓ Enregistrer la séance</button>';
+
+// Tableau récap
+h += '<div class="overview-wrap">';
+h +=   '<div class="overview-title">📈 Récap — Semaine ' + currentWeek + '</div>';
+h +=   '<table class="overview-table">';
+h +=     '<thead><tr><th>Exercice</th><th style="padding-left:8px">Série 1</th><th style="padding-left:8px">Série 2</th></tr></thead>';
+h +=     '<tbody>';
+for (var ri = 0; ri < s.exercises.length; ri++) {
+  var rw1 = lget(kW(currentWeek,activeTab,ri,1))||"—";
+  var rr1 = lget(kR(currentWeek,activeTab,ri,1))||"—";
+  var rw2 = lget(kW(currentWeek,activeTab,ri,2))||"—";
+  var rr2 = lget(kR(currentWeek,activeTab,ri,2))||"—";
+  h += '<tr>';
+  h +=   '<td class="td-name">' + s.exercises[ri] + '</td>';
+  h +=   '<td class="td-serie">' + rw1 + 'kg × ' + rr1 + '</td>';
+  h +=   '<td class="td-serie">' + rw2 + 'kg × ' + rr2 + '</td>';
+  h += '</tr>';
+}
+h +=     '</tbody></table>';
+h += '</div>';
+
+el.innerHTML = h;
+```
+
+}
+
+/* ============================================
+INTERACTIONS
+============================================ */
+function toggleEx(ei) {
+var c = document.getElementById(“ec” + ei);
+if (c.className.indexOf(“open”) >= 0) {
+c.className = c.className.replace(” open”,””);
+} else {
+c.className += “ open”;
+}
+}
+
+function saveW(ei, sr, v)   { lset(kW(currentWeek,activeTab,ei,sr), v); }
+function saveR(ei, sr, v)   { lset(kR(currentWeek,activeTab,ei,sr), v); }
+function saveNote(ei, v)    { lset(kN(currentWeek,activeTab,ei), v); }
+
+function toggleDone(ei, sr) {
+var key   = kD(currentWeek, activeTab, ei, sr);
+var isDone = lget(key) === “1”;
+lset(key, isDone ? “0” : “1”);
+var btn = document.getElementById(“ck” + ei + “_” + sr);
+if (isDone) {
+btn.className = btn.className.replace(” done”,””);
+btn.textContent = “○”;
+} else {
+btn.className += “ done”;
+btn.textContent = “✓”;
+}
+}
+
+function toggleHist(ei) {
+var p = document.getElementById(“hp” + ei);
+if (p.className.indexOf(“open”) >= 0) {
+p.className = p.className.replace(” open”,””);
+} else {
+p.className += “ open”;
+}
+}
+
+function saveSession() {
+var t = document.getElementById(“toast”);
+t.className = “show”;
+setTimeout(function() { t.className = “”; }, 2500);
+}
+
+/* ============================================
+NAVIGATION SEMAINES
+============================================ */
+document.getElementById(“btn-prev”).onclick = function() {
+if (currentWeek > 1) { currentWeek–; render(); }
+};
+document.getElementById(“btn-next”).onclick = function() {
+currentWeek++; render();
+};
+
+/* ============================================
+RENDER GLOBAL
+============================================ */
+function render() {
+document.getElementById(“week-label”).textContent = “SEMAINE “ + currentWeek;
+renderTabs();
+renderMain();
+}
+
+render();
+
+</script>
+</body>
+</html>
